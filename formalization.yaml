@@ -1,0 +1,120 @@
+version: "v0.4"
+project:
+  name: "Four rays and a local-global gap for triangular Diophantine pairs"
+  description: >-
+    Write T(a) = a(a+1)/2. We study T(a)T(b)+n = s² with positive indices and
+    positive integral root, allowing a=b. For n=2(pu)² with p prime at least five
+    and u odd supported on primes congruent to ±1 modulo eight, existence forces
+    17p+33 ≤ 4u². Below the strict cutoff 4u² < 79p+801 it is equivalent to one
+    of four linear laws in p. For arbitrary integer n, solvability modulo every
+    positive modulus with arbitrarily large representatives is equivalent to
+    avoiding 2 and 5 modulo nine. For each fixed admissible u, infinitely many
+    shifts pass every local test yet have no integral pair.
+  authors: [tonerio]
+  responsible_maintainers: [tonerio]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.NT]
+  msc2020: [11D09, 11D25, 11B83]
+
+sources:
+  - title: "Diophantine m-tuples of Triangular Numbers"
+    authors: ["Sounak Bagchi", "Christian Zhou-Zheng"]
+    id: "https://arxiv.org/abs/2608.27697"
+    type: paper
+    location: "Section 3, Theorems 11 and 13 and Conjecture 12"
+    relationship: adapts
+    note: >-
+      Source of the sporadic-shift question. Theorem 11 gives the modulus-9 obstruction
+      for n = 2 or 5 (mod 9), and Theorem 13 gives solutions modulo every m not divisible
+      by 9 for positive n. The compared criterion local_iff covers every integer n and
+      every modulus, including multiples of 9, with distinct and arbitrarily large
+      representatives. We use positive indices, not necessarily distinct.
+    license: CC-BY-4.0
+    author_endorsement: not-contacted
+  - title: "On Diophantine pairs and triples of triangular numbers"
+    authors: ["Marija Bliznac Trebješanin"]
+    id: "https://arxiv.org/abs/2603.29565v3"
+    type: paper
+    location: "Proposition 7 and Theorem 9"
+    relationship: adapts
+    note: >-
+      Prior symmetric descent and prime support arguments. The proof here uses
+      one exceptional prime and finite signed coefficient tables to derive the strip.
+    license: CC-BY-4.0
+    author_endorsement: not-contacted
+  - title: "Proof of Bagchi and Zhou-Zheng's Conjecture 12 on sporadic shifts without triangular Diophantine pairs"
+    authors: ["Ali Romman"]
+    id: "https://doi.org/10.5281/zenodo.25175249"
+    type: paper
+    location: "Zenodo 25175249, 26 November 2026"
+    relationship: background
+    note: >-
+      Prior solution of the infinitude question by the shifts 2·7^(6k+2).
+      The four targets concern different refinements. No claim of priority
+      for Conjecture 12 or for the methods used in that work.
+    license: CC-BY-4.0
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6/FormalConjectures/Arxiv/2608.27697/DiophantineTriangularNumbers.lean"
+    relationship: builds-on
+    note: >-
+      The predicates Nat.triangular and HasTriangularPair are copied under
+      Apache-2.0. Neither the problem file nor its open proof is imported.
+  - id: "https://doi.org/10.5281/zenodo.25175249"
+    relationship: independent
+    note: "Prior Lean work on infinitude. No proof code from this record is used."
+
+status:
+  scope: >-
+    The four named solutions are proved without placeholders. The open upper
+    cutoff in the classification cannot be replaced by a closed one, since at
+    (p, u) = (76717, 1231), where 4u^2 = 79p + 801, a pair exists but none of the
+    four laws holds; that example is recorded in the README and is not a compared
+    target. The exterior is not classified. The signed decision procedure and the separate
+    boundary proof are supplementary modules, not additional Comparator targets.
+    The intentional theorem holes in Challenge.lean are not solution holes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: TriangularPairs.four_ray_classification
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: TriangularPairs.sharp_obstruction
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: TriangularPairs.local_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: TriangularPairs.local_global_gap
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT", "Anthropic Claude"]
+      tool_setup: >-
+        Lean 4 and Mathlib with lake, leanchecker, and Comparator.
+  notes: >-
+    Developed under the author's direction using AI-assisted proof search, Lean 4
+    formalization, and documentation workflows, with every theorem and certificate
+    checked independently by the Lean 4 kernel, leanchecker, and Comparator.
+
+review:
+  status: self-assessed
+  notes: >-
+    Verified mechanically via lake build (-DwarningAsError=true), axiom audit,
+    leanchecker, and multi-kernel Comparator alongside author inspection of the
+    specification in Challenge.lean; not externally peer-reviewed.

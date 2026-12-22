@@ -1,0 +1,21 @@
+name = "triangular_pairs_four_rays"
+version = "1.0.0"
+defaultTargets = ["Solution", "Challenge", "Signed", "Boundary"]
+moreLeanArgs = ["-j1", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Signed"
+
+[[lean_lib]]
+name = "Boundary"
